@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MandiAI (AgriSmart) - Sell Optimization</title>
+    <link rel="stylesheet" href="{% static 'market/sell.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <h2>🌱 MandiAI (AgriSmart)</h2>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'price_forecast' %}">Price Forecast</a>
+            <a href="{% url 'mandi_comparison' %}">Mandi Comparison</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h1>Risk-Aware Sell-Time Optimization</h1>
+            <p>
+                Compare selling now vs. waiting 7 days using official AGMARKNET anchor prices, storage costs,
+                transport costs, and downside risk bounds.
+            </p>
+        </section>
+
+        <section class="form-box">
+            <h2>Enter Crop &amp; Cost Details</h2>
+            <div class="form-grid">
+                <div>
+                    <label for="state">State Filter</label>
+                    <select id="state">
+                        <option value="">All India ({{ stats.states_count }} States)</option>
+                        {% for st in states %}
+                            <option value="{{ st }}">{{ st }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="crop">Select Commodity</label>
+                    <select id="crop">
+                        {% for c in commodities %}
+                            <option value="{{ c }}">{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="quantity">Crop Quantity (Quintals)</label>
+                    <input type="number" id="quantity" value="100" min="1">
+                </div>
+
+                <div>
+                    <label for="currentPrice">Current Price (₹ / Quintal)</label>
+                    <input type="number" id="currentPrice" value="7150" min="0" step="0.01">
+                </div>
+
+                <div>
+                    <label for="expectedPrice">Expected Price (₹ / Quintal)</label>
+                    <input type="number" id="expectedPrice" value="7350" min="0" step="0.01">
+                </div>
+
+                <div>
+                    <label for="storageCost">Storage Cost (₹ Total)</label>
+                    <input type="number" id="storageCost" value="1000" min="0" step="0.01">
+                </div>
+
+                <div>
+                    <label for="transportCost">Transport Cost (₹ Total)</label>
+                    <input type="number" id="transportCost" value="1500" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="secondary-action" onclick="loadMarketBaseline()">
+                    Load Live AGMARKNET + Demo Forecast
+                </button>
+                <button type="button" onclick="optimizeSelling(false)">
+                    Compare Selling Options
+                </button>
+            </div>
+        </section>
+
+        <section class="results">
+            <h2>Sell-Time Risk &amp; Net Return Analysis</h2>
+
+            <div class="result-cards">
+                <div class="result-card">
+                    <h3>Sell Now</h3>
+                    <h2 id="sellNow">₹0</h2>
+                    <p>Estimated Net Return</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Wait and Sell</h3>
+                    <h2 id="waitSell">₹0</h2>
+                    <p>Expected Net Return</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Break-Even Price</h3>
+                    <h2 id="breakEven">₹0</h2>
+                    <p>Minimum Needed to Cover Storage</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Downside Wait Return</h3>
+                    <h2 id="downsideNet">₹0</h2>
+                    <p>Lower-Bound Risk Scenario</p>
+                </div>
+            </div>
+
+            <div class="recommendation">
+                <h2>Recommendation</h2>
+                <p id="recommendation">Enter crop details or load market rates to compare options.</p>
+            </div>
+
+            <p class="note" id="optNote">
+                Note: Expected 7-day baseline uses clearly labelled DEMO DATA when multi-day historical records are insufficient.
+            </p>
+        </section>
+    </main>
+
+    <script src="{% static 'market/sell.js' %}"></script>
+</body>
+</html>

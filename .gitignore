@@ -8,12 +8,38 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Model Files
+# Model Files (keep validated multi-commodity LightGBM artifacts for deployment)
 *.pkl
 *.joblib
+!models/lgbm_*.joblib
+
+# Large offline training datasets (not needed at web runtime)
+data/processed/mp_soyabean_historical_2001_2026.csv
+data/processed/mp_soyabean_historical_2001_2026.parquet
+data/processed/commodities/
+
+# Collected static files (built during deploy)
+staticfiles/
+
+# Nested standalone frontend prototype repo (preserved locally)
+AgriSmart/
 
 # Environment Variables
 .env
 
 # VS Code
 .vscode/
+
+# Local SQLite database (built via migrate + load_mandi_data on deploy)
+db.sqlite3
+
+# Local environment
+.venv/
+.env
+db.sqlite3
+
+# Django static files
+staticfiles/
+
+# Keep deployment models
+!models/*.joblib

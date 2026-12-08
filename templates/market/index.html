@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MandiAI (AgriSmart) - Smart Mandi Advisor</title>
+    <link rel="stylesheet" href="{% static 'market/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                🌱 MandiAI <span>| AgriSmart</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            </ul>
+
+            <a href="{% url 'dashboard' %}" class="nav-btn">
+                Open Dashboard
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">
+                AI-POWERED MANDI PRICE FORECASTING &amp; SELL-TIME OPTIMIZATION
+            </p>
+
+            <h1>
+                Smart Selling Decisions
+                <span>For Every Farmer</span>
+            </h1>
+
+            <p class="description">
+                Compare Indian mandis using official AGMARKNET market data, estimate storage and
+                transportation costs, and evaluate sell-now vs. wait-and-sell strategies.
+            </p>
+
+            <div class="stats-strip">
+                <span class="stat-pill">{{ stats.states_count }} Indian States</span>
+                <span class="stat-pill">{{ stats.markets_count }} Mandis</span>
+                <span class="stat-pill">{{ stats.commodities_count }} Commodities</span>
+                <span class="stat-pill">{{ stats.total_real_records }} AGMARKNET Records ({{ stats.latest_date|default:"Snapshot" }})</span>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="{% url 'dashboard' %}" class="primary-btn">
+                    Launch Farmer Dashboard
+                </a>
+                <a href="#features" class="secondary-btn">
+                    Explore Modules
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
+              alt="Agricultural green field">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About MandiAI</h2>
+        <p>
+            MandiAI helps farmers make better selling decisions by combining official AGMARKNET wholesale
+            mandi prices with risk-aware sell-time optimization and multi-mandi net return comparisons.
+            Where multi-day historical series are not yet populated in the local database, forecast trajectories
+            are transparently labelled as DEMO DATA for demonstration purposes.
+        </p>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Our Smart Features</h2>
+
+        <div class="feature-container">
+            <a class="feature-card" href="{% url 'price_forecast' %}">
+                <div class="feature-icon">📈</div>
+                <h3>Price Forecasting</h3>
+                <p>Explore 15-day price outlook and uncertainty bands anchored to AGMARKNET rates.</p>
+            </a>
+
+            <a class="feature-card" href="{% url 'mandi_comparison' %}">
+                <div class="feature-icon">🏪</div>
+                <h3>Mandi Comparison</h3>
+                <p>Compare mandis across {{ stats.states_count }} states by modal price and net return.</p>
+            </a>
+
+            <a class="feature-card" href="{% url 'sell_optimization' %}">
+                <div class="feature-icon">📅</div>
+                <h3>Sell-Time Optimization</h3>
+                <p>Evaluate Sell Now vs. Wait &amp; Sell after storage and transport costs.</p>
+            </a>
+
+            <a class="feature-card" href="{% url 'dashboard' %}">
+                <div class="feature-icon">💰</div>
+                <h3>Farmer Dashboard</h3>
+                <p>View current rates, best mandi, market risk, and state-level monthly trends.</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <h3>01</h3>
+                <p>Select State &amp; Crop</p>
+            </div>
+            <div class="step">
+                <h3>02</h3>
+                <p>Inspect AGMARKNET Rates</p>
+            </div>
+            <div class="step">
+                <h3>03</h3>
+                <p>Compare Mandi Net Returns</p>
+            </div>
+            <div class="step">
+                <h3>04</h3>
+                <p>Get Risk-Aware Recommendation</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>🌱 MandiAI (AgriSmart)</h2>
+        <p>Empowering Farmers Through Data-Driven Market Intelligence</p>
+        <p class="copyright">© 2026 MandiAI (AgriSmart UI). All Rights Reserved.</p>
+    </footer>
+
+    <script src="{% static 'market/script.js' %}"></script>
+</body>
+</html>

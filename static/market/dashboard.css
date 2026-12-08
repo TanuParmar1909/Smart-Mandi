@@ -1,0 +1,322 @@
+/* =================================
+   AGRISMART / MANDIAI - DASHBOARD
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f4;
+    color: #263b2c;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #173d28;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.sidebar ul li {
+    margin: 10px 0;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 13px 14px;
+    border-radius: 8px;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li.active a {
+    background: #dff2e3;
+    color: #176b38;
+    font-weight: bold;
+}
+
+.logout {
+    margin-top: auto;
+    border-radius: 8px;
+}
+
+.logout a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.logout a:hover {
+    background: #278b45;
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.topbar h2 {
+    color: #173d28;
+}
+
+.profile {
+    color: #278b45;
+    font-weight: bold;
+}
+
+.welcome {
+    margin-top: 25px;
+    background: linear-gradient(120deg, #278b45, #145b32);
+    color: white;
+    padding: 32px;
+    border-radius: 14px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #e3f3e6;
+}
+
+.data-banner {
+    margin-top: 18px;
+    background: #fff7e6;
+    border-left: 5px solid #d9822b;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #5c3c10;
+}
+
+.crop-selection {
+    margin: 25px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.crop-selection .field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.crop-selection label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.crop-selection select {
+    padding: 10px 16px;
+    border: 1px solid #cbd8cd;
+    border-radius: 7px;
+    min-width: 190px;
+    background: white;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-bottom: 4px solid #278b45;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #657568;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    color: #278b45;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #89958b;
+    font-size: 13px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.badge-real {
+    background: #dff2e3;
+    color: #176b38;
+}
+
+.badge-demo {
+    background: #fff0d6;
+    color: #9c5700;
+}
+
+.recommendation {
+    margin-top: 25px;
+    padding: 28px;
+    background: #e2f2e5;
+    border-left: 5px solid #278b45;
+    border-radius: 12px;
+}
+
+.recommendation h2 {
+    color: #173d28;
+    margin-bottom: 12px;
+}
+
+.recommendation p {
+    color: #536858;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.recommendation button {
+    background: #278b45;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.recommendation button:hover {
+    background: #176832;
+}
+
+#result {
+    margin-top: 15px;
+}
+
+.monthly-box {
+    margin-top: 25px;
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+.monthly-box h3 {
+    color: #173d28;
+    margin-bottom: 12px;
+}
+
+.monthly-box table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.monthly-box th {
+    background: #173d28;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+.monthly-box td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+@media (max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+    .topbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .crop-selection .field {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .crop-selection select {
+        width: 100%;
+    }
+}

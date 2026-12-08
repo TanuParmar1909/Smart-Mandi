@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MandiAI (AgriSmart) - Price Forecast</title>
+    <link rel="stylesheet" href="{% static 'market/forecast.css' %}">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <h2>🌱 MandiAI (AgriSmart)</h2>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'mandi_comparison' %}">Mandi Comparison</a>
+            <a href="{% url 'sell_optimization' %}">Sell Optimization</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="intro">
+            <h1>Crop Price Forecasting &amp; Risk Band</h1>
+            <p>
+                Anchored to official AGMARKNET prices across {{ stats.states_count }} states and {{ stats.commodities_count }} commodities.
+            </p>
+        </section>
+
+        <div id="forecastModeAlert" class="demo-alert">
+            <strong>Important:</strong> Validated LightGBM ML forecasting is active across India for
+            <strong>Soyabean, Wheat, Cotton, Mustard, and Maize</strong> (trained &amp; evaluated on 2018–2026 AGMARKNET history).
+            Other commodities use a clearly labelled <strong>DEMO FORECAST</strong> anchored to today's official AGMARKNET rate.
+        </div>
+
+        <section class="selection">
+            <div>
+                <label for="state">Select State</label>
+                <select id="state">
+                    <option value="">All India ({{ stats.states_count }} States)</option>
+                    {% for st in states %}
+                        <option value="{{ st }}">{{ st }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="crop">Select Commodity</label>
+                <select id="crop">
+                    {% for c in commodities %}
+                        <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="mandi">Select Mandi / Market</label>
+                <select id="mandi">
+                    <option value="">All Mandis (Median Across Selection)</option>
+                    {% for m in markets %}
+                        <option value="{{ m.market }}" data-state="{{ m.state }}">{{ m.market }} — {{ m.district }}, {{ m.state }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="button" onclick="predictPrice()">
+                Generate Forecast
+            </button>
+        </section>
+
+        <section class="price-cards">
+            <div class="price-card">
+                <h3>Current Price</h3>
+                <h2 id="current">Loading...</h2>
+                <p id="currentSub">AGMARKNET Anchor</p>
+            </div>
+
+            <div class="price-card">
+                <h3>7 Days Outlook</h3>
+                <h2 id="day7">Loading...</h2>
+                <p>Expected Price (Demo if &lt;30d history)</p>
+            </div>
+
+            <div class="price-card">
+                <h3>15 Days Outlook</h3>
+                <h2 id="day15">Loading...</h2>
+                <p>Expected Price (Demo if &lt;30d history)</p>
+            </div>
+
+            <div class="price-card">
+                <h3>Market Risk</h3>
+                <h2 id="riskCard">Loading...</h2>
+                <p>Estimated Price Uncertainty</p>
+            </div>
+        </section>
+
+        <section class="chart-section">
+            <h2>Interactive Price Forecast Graph (Plotly)</h2>
+            <div id="plotlyChart"></div>
+        </section>
+
+        <section class="ai-result">
+            <h2>🤖 Forecast Analysis &amp; Data Provenance</h2>
+            <span id="forecastBadge" class="badge badge-demo">DEMO FORECAST</span>
+            <p id="analysis">
+                Loading forecast details...
+            </p>
+        </section>
+    </div>
+
+    <script src="{% static 'market/forecast.js' %}"></script>
+</body>
+</html>

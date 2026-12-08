@@ -1,0 +1,38 @@
+{
+  "dataset": "mp_soyabean_historical_2001_2026.parquet",
+  "state": "Madhya Pradesh",
+  "commodity": "Soyabean",
+  "prep_stats": {
+    "rows_after_2015_filter": 316094,
+    "outliers_removed": 674,
+    "daily_market_rows": 297227,
+    "canonical_markets": 268,
+    "unique_dates": 4066,
+    "min_date": "2015-01-01",
+    "max_date": "2026-04-20"
+  },
+  "train_rows": 258388,
+  "test_rows": 33313,
+  "train_period": "2015-01-17 to 2024-12-31",
+  "test_period": "2025-01-01 to 2026-04-20",
+  "one_step_test_metrics": {
+    "lgbm_mae": 158.1,
+    "lgbm_rmse": 238.01,
+    "lgbm_mape_pct": 3.81,
+    "lgbm_r2": 0.7047,
+    "naive_mae": 179.57,
+    "naive_rmse": 277.26,
+    "naive_mape_pct": 4.33,
+    "naive_r2": 0.5993,
+    "p10_p90_interval_coverage_pct": 75.62
+  },
+  "seven_step_test_metrics": {
+    "horizons_evaluated": 250,
+    "day7_mae_lgbm": 243.89,
+    "day7_rmse_lgbm": 369.89,
+    "day7_mape_lgbm_pct": 5.82,
+    "day7_mae_naive": 263.32,
+    "day7_rmse_naive": 419.87
+  },
+  "beats_naive_1step_mae": true
+}

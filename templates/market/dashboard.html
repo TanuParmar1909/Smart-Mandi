@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MandiAI (AgriSmart) Dashboard</title>
+    <link rel="stylesheet" href="{% static 'market/dashboard.css' %}">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>🌱 MandiAI</h2>
+        <ul>
+            <li class="active">
+                <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+            </li>
+            <li>
+                <a href="{% url 'price_forecast' %}">📈 Price Forecast</a>
+            </li>
+            <li>
+                <a href="{% url 'mandi_comparison' %}">🚚 Mandi Comparison</a>
+            </li>
+            <li>
+                <a href="{% url 'sell_optimization' %}">💰 Sell Optimization</a>
+            </li>
+        </ul>
+
+        <div class="logout">
+            <a href="{% url 'home' %}">🚪 Home</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Farmer Dashboard</h2>
+            <div class="profile">
+                👨‍🌾 {{ stats.states_count }} States • {{ stats.commodities_count }} Commodities
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h1>Welcome to MandiAI (AgriSmart) 🌱</h1>
+            <p>
+                Make smarter crop selling decisions backed by {{ stats.total_real_records }} official AGMARKNET
+                snapshot records ({{ stats.latest_date|default:"2026-12-06" }}) stored in SQLite.
+            </p>
+        </section>
+
+        <div class="data-banner">
+            <strong>Data Transparency Notice:</strong> Current mandi prices come from the official AGMARKNET snapshot
+            ({{ stats.latest_date|default:"2026-12-06" }}). Because only 1 daily snapshot date is currently in SQLite,
+            multi-day future expected prices and transport estimates are clearly labelled as <strong>DEMO DATA</strong>,
+            not trained LightGBM predictions.
+        </div>
+
+        <section class="crop-selection">
+            <div class="field">
+                <label for="state">State:</label>
+                <select id="state">
+                    <option value="">All India ({{ stats.states_count }} States)</option>
+                    {% for st in states %}
+                        <option value="{{ st }}">{{ st }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="crop">Commodity:</label>
+                <select id="crop">
+                    {% for c in commodities %}
+                        <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <h3>Current Mandi Price</h3>
+                <h2 id="currentPrice">Loading...</h2>
+                <p id="currentSource">AGMARKNET Modal Price</p>
+                <span class="badge badge-real">AGMARKNET Snapshot</span>
+            </div>
+
+            <div class="card">
+                <h3>Expected Price (7 Days)</h3>
+                <h2 id="expectedPrice">Loading...</h2>
+                <p>Illustrative 7-Day Outlook</p>
+                <span id="expectedBadge" class="badge badge-demo">DEMO FORECAST</span>
+            </div>
+
+            <div class="card">
+                <h3>Best Mandi</h3>
+                <h2 id="bestMandi">Loading...</h2>
+                <p id="bestMandiPrice">Highest Net Return</p>
+            </div>
+
+            <div class="card">
+                <h3>Market Risk</h3>
+                <h2 id="marketRisk">Loading...</h2>
+                <p id="riskSpread">Intra-day Price Spread</p>
+            </div>
+        </section>
+
+        <section class="recommendation">
+            <h2>🤖 Decision Support Recommendation</h2>
+            <p>
+                Risk-aware comparison of selling today vs. waiting 7 days after illustrative storage and transport costs:
+            </p>
+            <button type="button" onclick="renderRecommendation()">
+                Refresh Recommendation
+            </button>
+            <div id="result"></div>
+        </section>
+
+        <section class="monthly-box" id="monthlySection" style="display: none;">
+            <h3>Official State-Wise Monthly Soyabean Wholesale Prices (Nov 2025 – Nov 2026)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>State / UT</th>
+                        <th>Nov 2026 (₹/Qtl)</th>
+                        <th>Oct 2026 (₹/Qtl)</th>
+                        <th>Nov 2025 (₹/Qtl)</th>
+                        <th>MoM Change</th>
+                        <th>YoY Change</th>
+                    </tr>
+                </thead>
+                <tbody id="monthlyBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="{% static 'market/dashboard.js' %}"></script>
+</body>
+</html>

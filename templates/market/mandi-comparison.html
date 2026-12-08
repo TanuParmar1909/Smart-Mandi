@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MandiAI (AgriSmart) - Mandi Comparison</title>
+    <link rel="stylesheet" href="{% static 'market/mandi.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <h2>🌱 MandiAI (AgriSmart)</h2>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'price_forecast' %}">Price Forecast</a>
+            <a href="{% url 'sell_optimization' %}">Sell Optimization</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="intro">
+            <h1>Compare Different Mandis Across India</h1>
+            <p>
+                Find the highest net return across reporting AGMARKNET mandis after accounting for estimated transport costs.
+            </p>
+        </section>
+
+        <div class="demo-alert">
+            <strong>Data Label:</strong> <span id="comparisonBadge">Official AGMARKNET Prices + Demo Transport Estimates</span>.
+            Modal, min, and max prices are real AGMARKNET snapshot records; farm-to-mandi distances and transport fees are
+            estimated demo values.
+        </div>
+
+        <section class="selection">
+            <div>
+                <label for="state">Select State</label>
+                <select id="state">
+                    <option value="">All India ({{ stats.states_count }} States)</option>
+                    {% for st in states %}
+                        <option value="{{ st }}">{{ st }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="crop">Select Commodity</label>
+                <select id="crop">
+                    {% for c in commodities %}
+                        <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="quantity">Crop Quantity (Quintals)</label>
+                <input type="number" id="quantity" value="100" min="1">
+            </div>
+
+            <div>
+                <label for="transportRate">Transport Rate (₹/km/qtl)</label>
+                <input type="number" id="transportRate" value="0.65" min="0" step="0.05">
+            </div>
+
+            <button type="button" onclick="compareMandis()">
+                Compare Mandis
+            </button>
+        </section>
+
+        <section class="table-section">
+            <h2>Available Mandi Comparison (Top 15 by Net Return)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mandi &amp; Location</th>
+                            <th>Modal Price / Quintal</th>
+                            <th>Est. Distance</th>
+                            <th>Est. Transport Cost</th>
+                            <th>Estimated Net Return</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mandiTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="best-mandi">
+            <h2>🏆 Best Mandi Recommendation</h2>
+            <h3 id="bestMandi">Loading...</h3>
+            <p id="bestDetails">Fetching AGMARKNET mandi records...</p>
+        </section>
+    </div>
+
+    <script src="{% static 'market/mandi.js' %}"></script>
+</body>
+</html>

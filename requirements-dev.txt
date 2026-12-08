@@ -1,0 +1,6 @@
+-r requirements.txt
+duckdb>=2.0
+pyarrow>=20.0
+matplotlib>=3.10
+seaborn>=0.13
+jupyter>=1.1

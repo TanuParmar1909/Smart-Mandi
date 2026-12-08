@@ -1,0 +1,10 @@
+Django>=6.0,<7.0
+gunicorn>=25.0
+whitenoise>=6.8
+dj-database-url>=2.3
+pandas>=3.0
+numpy>=2.0
+scikit-learn>=1.8
+lightgbm>=4.6
+joblib>=1.5
+requests>=2.32
